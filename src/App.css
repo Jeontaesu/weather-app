@@ -1,0 +1,4 @@
+body {
+  background: url("../public/weather_bg.png") center / cover no-repeat;
+  height: 100vh;
+}
