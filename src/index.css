@@ -1,1 +1,24 @@
 @import "tailwindcss";
+
+/* 유틸리티 클래스처럼 사용할 커스텀 스타일 */
+@utility weather-box {
+  border: 3px solid #fff;
+  padding: 50px;
+  border-radius: 30px;
+  background-color: azure;
+}
+
+/* 기존 HTML 요소 기본 스타일 수정 */
+@layer base {
+  body {
+    background: url("assets/weather_bg.png") center / cover no-repeat;
+    min-height: 100vh;
+  }
+}
+
+/* 여러 스타일을 묶은 컴포넌트 클래스 */
+/* @layer components {
+  .btn-primary {
+    @apply px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600;
+  }
+} */
