@@ -1,9 +1,11 @@
-import { Box, Tabs, Text } from "@radix-ui/themes";
-
 export default function WeatherBox({ weather }) {
   console.log("weather?", weather);
 
-  const celsius = weather?.main.temp;
+  // 수정: weather?.main.temp -> weather?.main?.temp
+  // API 에러 응답({ cod, message })은 main이 없어서 main.temp 접근 시 TypeError가 났음. main 뒤에도 ?.를 붙여 방어
+  // 수정: Math.round로 섭씨 소수점 제거 (units=metric 적용으로 섭씨 값이 들어옴)
+  const celsius =
+    weather?.main?.temp !== undefined ? Math.round(weather.main.temp) : undefined;
   const fahrenheit = celsius !== undefined ? Math.round(celsius * 1.8 + 32) : "";
   return (
     <>
@@ -12,30 +14,10 @@ export default function WeatherBox({ weather }) {
         <h2>
           {celsius}°C / {fahrenheit}
         </h2>
-        <h3>{weather?.weather[0].description}</h3>
+        {/* 수정: weather?.weather[0].description -> weather?.weather?.[0]?.description
+            weather 배열이 없는 에러 응답에서도 TypeError가 나지 않도록 방어 */}
+        <h3>{weather?.weather?.[0]?.description}</h3>
       </div>
-
-      <Tabs.Root defaultValue="account">
-        <Tabs.List>
-          <Tabs.Trigger value="account">Account</Tabs.Trigger>
-          <Tabs.Trigger value="documents">Documents</Tabs.Trigger>
-          <Tabs.Trigger value="settings">Settings</Tabs.Trigger>
-        </Tabs.List>
-
-        <Box pt="3">
-          <Tabs.Content value="account">
-            <Text size="2">Make changes to your account.</Text>
-          </Tabs.Content>
-
-          <Tabs.Content value="documents">
-            <Text size="2">Access and update your documents.</Text>
-          </Tabs.Content>
-
-          <Tabs.Content value="settings">
-            <Text size="2">Edit your profile or update contact information.</Text>
-          </Tabs.Content>
-        </Box>
-      </Tabs.Root>
     </>
   );
 }

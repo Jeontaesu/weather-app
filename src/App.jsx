@@ -9,7 +9,10 @@ import WeatherButton from "./component/WeatherButton";
 // 5. 현재위치 버튼을 누르면 다시 현재위치 기반의 날씨가 나온다
 // 6. 데이터를 들고오는 동안 로딩 스피너가 돈다
 function App() {
+  const API_KEY = import.meta.env.VITE_WEATHER_KEY;
   const [weather, setWeather] = useState(null);
+  const [city, setCity] = useState("");
+  const cities = ["paris", "new york", "tokyo", "seoul"];
   const getCurrentLocation = () => {
     navigator.geolocation.getCurrentPosition((position) => {
       let lat = position.coords.latitude;
@@ -19,19 +22,34 @@ function App() {
   };
 
   const getWeatherByCurrentLocation = async (lat, lon) => {
-    let url = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=7c7bce2b1c9505d9bf64c5b8d8803ec5&units=metric`;
+    // 수정: URL에 &units=metric 추가 (기본값은 켈빈이라 섭씨/화씨 계산이 틀렸음)
+    let url = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${API_KEY}&units=metric`;
     let response = await fetch(url);
     let data = await response.json();
+    // 수정: 응답이 실패(키 오류 등)하면 에러 객체를 weather 상태에 넣지 않고 콘솔에만 출력
+    if (!response.ok) {
+      console.error("날씨 API 에러:", data);
+      return;
+    }
     setWeather(data);
   };
+
+  // const getWeatherByCity = () => {
+  //   let url =
+  // }
+
   useEffect(() => {
     getCurrentLocation();
   }, []);
+
+  useEffect(() => {
+    // getWeatherByCity();
+  }, [city]);
   return (
     <>
       <div className="flex justify-center items-center min-h-screen flex-col">
         <WeatherBox weather={weather} />
-        <WeatherButton />
+        <WeatherButton cities={cities} setCity={setCity} />
       </div>
     </>
   );
