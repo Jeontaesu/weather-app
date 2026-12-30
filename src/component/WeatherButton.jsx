@@ -4,7 +4,7 @@ export default function WeatherButton({ cities, setCity }) {
   console.log("cities ", cities);
   return (
     <Flex gap="3">
-      <Button size="3" variant="warning" color="crimson">
+      <Button size="3" variant="warning" color="crimson" onClick={() => setCity("")}>
         Current Location
       </Button>
 

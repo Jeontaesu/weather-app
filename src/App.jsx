@@ -34,17 +34,26 @@ function App() {
     setWeather(data);
   };
 
-  // const getWeatherByCity = () => {
-  //   let url =
-  // }
+  const getWeatherByCity = async () => {
+    let url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${API_KEY}&units=metric`;
+    let response = await fetch(url);
+    let data = await response.json();
+    // 수정: 응답이 실패(키 오류 등)하면 에러 객체를 weather 상태에 넣지 않고 콘솔에만 출력
+    if (!response.ok) {
+      console.error("날씨 API 에러:", data);
+      return;
+    }
+    setWeather(data);
+  };
 
   useEffect(() => {
-    getCurrentLocation();
-  }, []);
-
-  useEffect(() => {
-    // getWeatherByCity();
+    if (city == "") {
+      getCurrentLocation();
+    } else {
+      getWeatherByCity();
+    }
   }, [city]);
+
   return (
     <>
       <div className="flex justify-center items-center min-h-screen flex-col">
